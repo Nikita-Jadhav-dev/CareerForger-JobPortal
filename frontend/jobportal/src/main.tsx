@@ -1,0 +1,29 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './index.css'
+import 'bootstrap/dist/css/bootstrap.min.css'
+
+import { Toaster } from './components/ui/sonner'
+import { Provider } from 'react-redux'
+import store from './redux/store'
+import { persistStore } from 'redux-persist'
+import { PersistGate } from 'redux-persist/integration/react'
+import { ThemeProvider } from './context/ThemeContext'
+
+const persistor = persistStore(store)
+
+ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <ThemeProvider>
+          <App />
+          <Toaster />
+        </ThemeProvider>
+      </PersistGate>
+    </Provider>
+  </React.StrictMode>
+)
